@@ -6,6 +6,12 @@
 	objectVersion = 110;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		0BF1CE0B30C67B790005381A /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0BF1CE0A30C67B790005381A /* WidgetKit.framework */; };
+		0BF1CE0D30C67B790005381A /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0BF1CE0C30C67B790005381A /* SwiftUI.framework */; };
+		0BF1CE1E30C67B7A0005381A /* CricketScoreWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0BF1CE0830C67B790005381A /* CricketScoreWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		0B569DAE306EBF4400093A0C /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,17 +27,66 @@
 			remoteGlobalIDString = 0B569D9D306EBF4300093A0C;
 			remoteInfo = "Cricket Score";
 		};
+		0BF1CE1C30C67B7A0005381A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0B569D96306EBF4300093A0C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0BF1CE0730C67B790005381A;
+			remoteInfo = CricketScoreWidgetExtension;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		0BF1CE1F30C67B7A0005381A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = PlugIns;
+			files = (
+				0BF1CE1E30C67B7A0005381A /* CricketScoreWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		0B569D9E306EBF4300093A0C /* Cricket Score.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Cricket Score.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		0B569DAD306EBF4400093A0C /* Cricket ScoreTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Cricket ScoreTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		0B569DB7306EBF4400093A0C /* Cricket ScoreUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Cricket ScoreUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		0BF1CE0830C67B790005381A /* CricketScoreWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CricketScoreWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		0BF1CE0A30C67B790005381A /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		0BF1CE0C30C67B790005381A /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		0BF1CE2530C68E8E0005381A /* CricketScoreWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CricketScoreWidgetExtension.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		0BF1CE2230C67B7A0005381A /* Exceptions for "CricketScoreWidget" folder in "CricketScoreWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 0BF1CE0730C67B790005381A /* CricketScoreWidgetExtension */;
+		};
+		0BF1CE2930C692280005381A /* Exceptions for "Cricket Score" folder in "CricketScoreWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				App/SharedModelContainer.swift,
+				Data/Models/DeliverySD.swift,
+				"Data/Models/DeliverySD+Extension.swift",
+				Domain/Entities/Model/BallOutcome.swift,
+				"Domain/Entities/Model/BallOutcome+Extension.swift",
+				Domain/Entities/Model/Delivery.swift,
+				Domain/Entities/WicketEvent.swift,
+			);
+			target = 0BF1CE0730C67B790005381A /* CricketScoreWidgetExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		0B569DA0306EBF4300093A0C /* Cricket Score */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				0BF1CE2930C692280005381A /* Exceptions for "Cricket Score" folder in "CricketScoreWidgetExtension" target */,
+			);
 			path = "Cricket Score";
 			sourceTree = "<group>";
 		};
@@ -43,6 +98,14 @@
 		0B569DBA306EBF4400093A0C /* Cricket ScoreUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "Cricket ScoreUITests";
+			sourceTree = "<group>";
+		};
+		0BF1CE0E30C67B790005381A /* CricketScoreWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				0BF1CE2230C67B7A0005381A /* Exceptions for "CricketScoreWidget" folder in "CricketScoreWidgetExtension" target */,
+			);
+			path = CricketScoreWidget;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -63,15 +126,25 @@
 			files = (
 			);
 		};
+		0BF1CE0530C67B790005381A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+				0BF1CE0D30C67B790005381A /* SwiftUI.framework in Frameworks */,
+				0BF1CE0B30C67B790005381A /* WidgetKit.framework in Frameworks */,
+			);
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		0B569D95306EBF4300093A0C = {
 			isa = PBXGroup;
 			children = (
+				0BF1CE2530C68E8E0005381A /* CricketScoreWidgetExtension.entitlements */,
 				0B569DA0306EBF4300093A0C /* Cricket Score */,
 				0B569DB0306EBF4400093A0C /* Cricket ScoreTests */,
 				0B569DBA306EBF4400093A0C /* Cricket ScoreUITests */,
+				0BF1CE0E30C67B790005381A /* CricketScoreWidget */,
+				0BF1CE0930C67B790005381A /* Frameworks */,
 				0B569D9F306EBF4300093A0C /* Products */,
 			);
 			sourceTree = "<group>";
@@ -82,8 +155,18 @@
 				0B569D9E306EBF4300093A0C /* Cricket Score.app */,
 				0B569DAD306EBF4400093A0C /* Cricket ScoreTests.xctest */,
 				0B569DB7306EBF4400093A0C /* Cricket ScoreUITests.xctest */,
+				0BF1CE0830C67B790005381A /* CricketScoreWidgetExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		0BF1CE0930C67B790005381A /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				0BF1CE0A30C67B790005381A /* WidgetKit.framework */,
+				0BF1CE0C30C67B790005381A /* SwiftUI.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -96,8 +179,12 @@
 				0B569D9A306EBF4300093A0C /* Sources */,
 				0B569D9B306EBF4300093A0C /* Frameworks */,
 				0B569D9C306EBF4300093A0C /* Resources */,
+				0BF1CE1F30C67B7A0005381A /* Embed Foundation Extensions */,
 			);
 			buildRules = (
+			);
+			dependencies = (
+				0BF1CE1D30C67B7A0005381A /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				0B569DA0306EBF4300093A0C /* Cricket Score */,
@@ -149,6 +236,24 @@
 			productReference = 0B569DB7306EBF4400093A0C /* Cricket ScoreUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		0BF1CE0730C67B790005381A /* CricketScoreWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0BF1CE2330C67B7A0005381A /* Build configuration list for PBXNativeTarget "CricketScoreWidgetExtension" */;
+			buildPhases = (
+				0BF1CE0430C67B790005381A /* Sources */,
+				0BF1CE0530C67B790005381A /* Frameworks */,
+				0BF1CE0630C67B790005381A /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				0BF1CE0E30C67B790005381A /* CricketScoreWidget */,
+			);
+			name = CricketScoreWidgetExtension;
+			productName = CricketScoreWidgetExtension;
+			productReference = 0BF1CE0830C67B790005381A /* CricketScoreWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -156,7 +261,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2700;
+				LastSwiftUpdateCheck = 2720;
 				LastUpgradeCheck = 2700;
 				TargetAttributes = {
 					0B569D9D306EBF4300093A0C = {
@@ -169,6 +274,9 @@
 					0B569DB6306EBF4400093A0C = {
 						CreatedOnToolsVersion = 27.0;
 						TestTargetID = 0B569D9D306EBF4300093A0C;
+					};
+					0BF1CE0730C67B790005381A = {
+						CreatedOnToolsVersion = 27.2;
 					};
 				};
 			};
@@ -189,6 +297,7 @@
 				0B569D9D306EBF4300093A0C /* Cricket Score */,
 				0B569DAC306EBF4400093A0C /* Cricket ScoreTests */,
 				0B569DB6306EBF4400093A0C /* Cricket ScoreUITests */,
+				0BF1CE0730C67B790005381A /* CricketScoreWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -205,6 +314,11 @@
 			);
 		};
 		0B569DB5306EBF4400093A0C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		0BF1CE0630C67B790005381A /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
 			);
@@ -227,6 +341,11 @@
 			files = (
 			);
 		};
+		0BF1CE0430C67B790005381A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -239,6 +358,11 @@
 			isa = PBXTargetDependency;
 			target = 0B569D9D306EBF4300093A0C /* Cricket Score */;
 			targetProxy = 0B569DB8306EBF4400093A0C /* PBXContainerItemProxy */;
+		};
+		0BF1CE1D30C67B7A0005381A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0BF1CE0730C67B790005381A /* CricketScoreWidgetExtension */;
+			targetProxy = 0BF1CE1C30C67B7A0005381A /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -362,6 +486,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Cricket Score/Cricket Score.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_APP_SANDBOX = YES;
@@ -404,6 +529,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Cricket Score/Cricket Score.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_APP_SANDBOX = YES;
@@ -539,6 +665,73 @@
 			};
 			name = Release;
 		};
+		0BF1CE2030C67B7A0005381A /* Debug configuration for PBXNativeTarget "CricketScoreWidgetExtension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = CricketScoreWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CricketScoreWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = CricketScoreWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "vijith.vg.Cricket-Score.CricketScoreWidget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		0BF1CE2130C67B7A0005381A /* Release configuration for PBXNativeTarget "CricketScoreWidgetExtension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = CricketScoreWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CricketScoreWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = CricketScoreWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "vijith.vg.Cricket-Score.CricketScoreWidget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -571,6 +764,14 @@
 			buildConfigurations = (
 				0B569DC6306EBF4400093A0C /* Debug configuration for PBXNativeTarget "Cricket ScoreUITests" */,
 				0B569DC7306EBF4400093A0C /* Release configuration for PBXNativeTarget "Cricket ScoreUITests" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		0BF1CE2330C67B7A0005381A /* Build configuration list for PBXNativeTarget "CricketScoreWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0BF1CE2030C67B7A0005381A /* Debug configuration for PBXNativeTarget "CricketScoreWidgetExtension" */,
+				0BF1CE2130C67B7A0005381A /* Release configuration for PBXNativeTarget "CricketScoreWidgetExtension" */,
 			);
 			defaultConfigurationName = Release;
 		};

@@ -9,28 +9,27 @@ import Foundation
 import SwiftData
 import Observation
 
-// MARK: - Dependency Injection Container
 @Observable
 @MainActor
 final class DIContainer {
-    // MARK: Shared Resources
+    // MARK: - Shared Resources
     let modelContainer: ModelContainer
     let matchRepository: MatchRepository
-    
+
     init() {
         do {
-            self.modelContainer = try ModelContainer(for: DeliverySD.self)
+            self.modelContainer = try SharedModelContainer.makeContainer()
             self.matchRepository = LocalMatchRepository(modelContext: modelContainer.mainContext)
         } catch {
-            fatalError("Failed to initialize SwiftData container: \(error)")
+            fatalError("Failed to initialize shared SwiftData container: \(error)")
         }
     }
-    
+
     // MARK: - Use Case Factories
     func makeRecordDeliveryUseCase() -> RecordDeliveryUseCaseProtocol {
-        return RecordDeliveryUseCase(repository: matchRepository)
+        RecordDeliveryUseCase(repository: matchRepository)
     }
-    
+
     // MARK: - ViewModel Factories
     func makeScoringViewModel(
         matchId: UUID = UUID(),
@@ -39,7 +38,7 @@ final class DIContainer {
         nonStrikerId: UUID = UUID(),
         bowlerId: UUID = UUID()
     ) -> ScoringViewModel {
-        return ScoringViewModel(
+        ScoringViewModel(
             matchId: matchId,
             inningsId: inningsId,
             strikerId: strikerId,

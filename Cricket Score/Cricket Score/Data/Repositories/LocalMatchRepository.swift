@@ -7,6 +7,7 @@
 
 import Foundation
 import SwiftData
+import WidgetKit
 
 // MARK: - Repository Implementation (Data Layer)
 @MainActor
@@ -23,7 +24,7 @@ final class LocalMatchRepository: MatchRepository {
         
         // Insert and save via ModelContext
         modelContext.insert(sdModel)
-        try modelContext.save()
+        try save()
     }
     
     func fetchDeliveries(forInnings inningsId: UUID) async throws -> [Delivery] {
@@ -46,7 +47,12 @@ final class LocalMatchRepository: MatchRepository {
         
         if let deliveryToDelete = try modelContext.fetch(descriptor).first {
             modelContext.delete(deliveryToDelete)
-            try modelContext.save()
+            try save()
         }
+    }
+    
+    private func save() throws {
+        try modelContext.save()
+        WidgetCenter.shared.reloadTimelines(ofKind: "CricketScoreWidget")
     }
 }
