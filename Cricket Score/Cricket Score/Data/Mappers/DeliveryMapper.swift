@@ -38,8 +38,12 @@ enum DeliveryMapper {
     }
     
     static func toSwiftData(from domainModel: Delivery) -> DeliverySD {
+        
         let extrasData = try? JSONEncoder().encode(domainModel.extras)
-        let wicketData = try? JSONEncoder().encode(domainModel.wicket)
+        var wicketData: Data? = nil
+        if let wicket = domainModel.wicket {
+            wicketData = try? JSONEncoder().encode(wicket)
+        }
         
         return DeliverySD(
             id: domainModel.id,
